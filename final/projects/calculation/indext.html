@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculation</title>
+    <style>
+        .container {
+            background-color: rgb(141, 205, 233);
+            display: grid;
+            margin: 150px 500px;
+            width: 500px;
+            height: 500px;
+            gap: 5px;
+        }
+        div, button, input {
+            border-radius: 15px;
+        }
+        button {
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            background-color: #f0f0f0;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        .rowscreen {
+            background-color: antiquewhite;
+            width: 300px;
+            height: 100px;
+            margin: 0px 90px;
+        }
+        .rowscreen input {
+            width: 250px;
+            height: 70px;
+            margin: 10px 25px;
+        }
+        .row {
+            background-color: lightgray;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            width: 350px;
+            height: 300px;
+            margin: 0px 90px;
+        }
+        .col button {
+            background-color: white;
+            height: 45px;
+            width: 50px;
+        }
+        .colres button {
+            display: grid;
+            grid-column-start: 1;
+            grid-column-end: 3;
+            background-color: green;
+            color: white;
+            height: 50px;
+            width: 100px;
+        }
+        .colequ button {
+            display: grid;
+            grid-column-start: 3;
+            grid-column-end: 5;
+            background-color: orange;
+            color: white;
+            height: 50px;
+            width: 100px;
+        }
+        .coldel button, .colprec button {
+            background-color: green;
+            color: white;
+            height: 45px;
+            width: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="rowscreen">
+            <input type="text"  id="result" readonly>
+        </div>
+        <div class="row">
+            <div class="col">
+                <button type="button" onclick="dis(7)">7</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis(8)">8</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis(9)">9</button>
+            </div>
+            <div class="coldel">
+                <button type="button" onclick="dele()">DEL</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis(4)">4</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis(5)">5</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis(6)">6</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis('+')">+</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis(1)">1</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis(2)">2</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis(3)">3</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis('-')">-</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis('.')">.</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis(0)">0</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis('/')">/</button>
+            </div>
+            <div class="col">
+                <button type="button" onclick="dis('*')">*</button>
+            </div>
+            <div class="colres">
+                <button type="button" onclick="reset()">RESET</button>
+            </div>
+            <div class="colequ">
+                <button type="button" onclick="final()">=</button>
+            </div>
+            <div class="colprec">
+                <button type="button" onclick="calculatePercentage()">%</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let result = document.getElementById("result");
+
+        function dis(x) {
+           
+                result.value += x;
+            
+        }
+
+        function dis2() {
+            result.value += this.innerHTML;
+        }
+
+        function final() {
+        
+                result.value = eval(result.value);
+            
+        }
+
+        function dele() {
+            result.value = result.value.slice(0, -1);
+            if(result.value === "") {
+                result.value = "";
+            }
+        }
+
+        function reset() {
+            result.value = "";
+        }
+
+        function calculatePercentage() {
+            result.value = eval(result.value) * 100;
+        }
+    </script>
+</body>
+</html>
